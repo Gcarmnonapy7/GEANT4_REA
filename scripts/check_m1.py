@@ -64,8 +64,8 @@ def oracle(errors: list[str]) -> None:
 
 def runs(stream: str):
     schema = Draft202012Validator(json.loads((ROOT / "schemas/run_manifest.schema.json").read_text()))
-    for d in sorted((BRONZE / stream).glob("run_id=*")):
-        m = json.loads((d / "run_manifest.json").read_text())
+    found = [(json.loads((d / "run_manifest.json").read_text()), d) for d in (BRONZE / stream).glob("run_id=*")]
+    for m, d in sorted(found, key=lambda x: (x[0]["ingested_at"], x[0]["variant_id"])):  # oldest first
         schema.validate(m)
         yield d, m
 

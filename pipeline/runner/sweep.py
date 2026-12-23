@@ -68,6 +68,8 @@ def host(cpu: int) -> dict:
         "cpu_model": info["model name"].strip(), "microcode": info["microcode"].strip(), "kernel": os.uname().release,
         "cpu": cpu, "smt_sibling": sibling_of(cpu), "core_type": "P-core" if hybrid else "uniform",
         "governor": read(f"/sys/devices/system/cpu/cpu{cpu}/cpufreq/scaling_governor"),
+        "max_khz": int(read(f"/sys/devices/system/cpu/cpu{cpu}/cpufreq/scaling_max_freq")),
+        "hardware_max_khz": int(read(f"/sys/devices/system/cpu/cpu{cpu}/cpufreq/cpuinfo_max_freq")),
         "perf_event_paranoid": int(read("/proc/sys/kernel/perf_event_paranoid")),
         "aslr": int(read("/proc/sys/kernel/randomize_va_space")),
         "gcc": sh("/usr/bin/g++", "-dumpfullversion"),
@@ -183,6 +185,8 @@ def main() -> None:
             problems.append("perf_event_paranoid is above 1: sudo sysctl kernel.perf_event_paranoid=1")
         if before["governor"] != "performance":
             problems.append("governor is not performance: sudo cpupower frequency-set -g performance")
+        if before["max_khz"] >= before["hardware_max_khz"]:
+            problems.append("clock is not capped, so turbo varies between rounds: sudo cpupower frequency-set -u 4.0GHz")
         if limits["status"] != "locked":
             problems.append("thresholds.json is not locked")
         if sh("git", "status", "--porcelain"):

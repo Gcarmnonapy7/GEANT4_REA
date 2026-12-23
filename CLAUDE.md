@@ -99,7 +99,7 @@ duckdb lakehouse/bench.duckdb < pipeline/lakehouse/quality_gates.sql
 - **Locked workload:** Never alter the `Example B4` macro event count, geometry dimensions, or PRNG seed across variants in the same benchmark sweep.
 - **CPU isolation:** Run all timed sweeps pinned to fixed core(s) via `taskset`, with warm-up iterations discarded before recording repeated measurement rounds.
 - **Hybrid CPUs:** On hosts with P-cores and E-cores, pin to one P-core, keep its SMT sibling idle, and use `cpu_core/<event>/` names. Never mix core types within a sweep, and record the core type in the host metadata.
-- **Host preparation:** Before a sweep, set `kernel.perf_event_paranoid` to 1 or lower and the CPU governor to `performance`, and close memory-heavy programs. These need sudo, so ask the user to do them.
+- **Host preparation:** Before a sweep, set `kernel.perf_event_paranoid` to 1 or lower and the CPU governor to `performance`, cap the clock at a speed the CPU can hold (`cpupower frequency-set -u 4.0GHz` on the i5-14400) so that turbo does not vary between rounds, and close other programs. These need sudo, so ask the user to do them.
 - **Hardware counter collection:** Capture Linux PMU metrics using `perf stat -j` with grouped counters (`{cycles,instructions}`, `branch-misses`, `L1-dcache-load-misses`, `LLC-load-misses`) to minimize PMU multiplexing drift.
 - **Deterministic oracle:** Export a deterministic ray-intersection CSV from Geant4 (`G4Box::DistanceToIn`) during M1 so M2 Rattle kernels can be verified against exact ground truth without Monte Carlo noise.
 
