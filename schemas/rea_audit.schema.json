@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "REA audit of one symbol in one binary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "binary_sha256",
+    "variant_id",
+    "demangled_symbol",
+    "instruction_count",
+    "indirect_vtable_calls",
+    "scalar_fp_ops",
+    "packed_avx2_ops",
+    "mcp_tool_calls",
+    "analysis_wall_sec",
+    "estimated_tokens",
+    "evidence",
+    "unknowns"
+  ],
+  "properties": {
+    "binary_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "variant_id": {
+      "enum": [
+        "g4_o2_native",
+        "g4_o3_lto",
+        "g4_vecgeom",
+        "rattle_verified",
+        "rattle_bla_hardened"
+      ]
+    },
+    "demangled_symbol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "instruction_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "indirect_vtable_calls": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "scalar_fp_ops": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "packed_avx2_ops": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "mcp_tool_calls": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "analysis_wall_sec": {
+      "type": "number",
+      "minimum": 0
+    },
+    "estimated_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "address",
+          "claim"
+        ],
+        "properties": {
+          "address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-f]+$"
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

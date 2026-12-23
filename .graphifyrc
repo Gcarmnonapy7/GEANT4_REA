@@ -1,0 +1,4 @@
+# Geant4 headers are C++; .icc holds inline C++ definitions.
+language.h=cpp
+language.hh=cpp
+language.icc=cpp

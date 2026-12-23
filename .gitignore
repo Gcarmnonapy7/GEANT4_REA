@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+/build/
+/bazel-*
+/lakehouse/
+/third_party/
+/geant4-ref/
+.bla-hardened/
+.claude/settings.local.json
+perf.data*
+# Graphify machine-local state (holds absolute paths)
+/graphify-out/cache/
+/graphify-out/.graphify_*
+/graphify-out/manifest.json
+/graphify-out/????-??-??/

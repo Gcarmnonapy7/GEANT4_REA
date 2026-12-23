@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bronze run manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "git_sha",
+    "versions_lock_hash",
+    "binary_sha256",
+    "ingested_at",
+    "variant_id",
+    "workload",
+    "proof_status"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "git_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "versions_lock_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "binary_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "ingested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "variant_id": {
+      "enum": [
+        "g4_o2_native",
+        "g4_o3_lto",
+        "g4_vecgeom",
+        "rattle_verified",
+        "rattle_bla_hardened"
+      ]
+    },
+    "workload": {
+      "enum": [
+        "b4_full",
+        "raybox_micro"
+      ]
+    },
+    "proof_status": {
+      "enum": [
+        "none",
+        "verified",
+        "invalidated_post_shield"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "variant_id": {
+            "enum": [
+              "g4_o2_native",
+              "g4_o3_lto",
+              "g4_vecgeom"
+            ]
+          }
+        },
+        "required": [
+          "variant_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "proof_status": {
+            "const": "none"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "variant_id": {
+            "enum": [
+              "rattle_verified"
+            ]
+          }
+        },
+        "required": [
+          "variant_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "proof_status": {
+            "const": "verified"
+          },
+          "workload": {
+            "const": "raybox_micro"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "variant_id": {
+            "enum": [
+              "rattle_bla_hardened"
+            ]
+          }
+        },
+        "required": [
+          "variant_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "proof_status": {
+            "const": "invalidated_post_shield"
+          },
+          "workload": {
+            "const": "raybox_micro"
+          }
+        }
+      }
+    }
+  ]
+}

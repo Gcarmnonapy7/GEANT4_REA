@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BLA hardening of the isolated Rattle copy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "variant_id",
+    "proof_status",
+    "bla_version",
+    "profile",
+    "input_sha256",
+    "output_sha256",
+    "input_bytes",
+    "output_bytes",
+    "dry_run_completed",
+    "overall_success",
+    "verify_passed",
+    "coverage_limits",
+    "plaintext_survivors"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "variant_id": {
+      "const": "rattle_bla_hardened"
+    },
+    "proof_status": {
+      "const": "invalidated_post_shield"
+    },
+    "bla_version": {
+      "const": "3.10.20"
+    },
+    "profile": {
+      "const": "bankrupt"
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "output_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "input_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "output_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "dry_run_completed": {
+      "const": true
+    },
+    "overall_success": {
+      "type": "boolean"
+    },
+    "verify_passed": {
+      "type": "boolean"
+    },
+    "coverage_limits": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "plaintext_survivors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

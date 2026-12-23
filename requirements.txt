@@ -1,0 +1,4 @@
+# Project-local Python tools (make venv). Keep in step with versions.lock.
+duckdb==2.0.1
+graphifyy==0.9.132
+jsonschema==4.26.0
