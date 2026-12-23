@@ -10,10 +10,11 @@ A research benchmark that compares three properties of one particle-transport ho
 
 ## Getting started
 
-Requires x86-64 Linux with AVX2, GCC 13.3, CMake, `perf`, GDB, Node 24.22.1 or later in the 24 line, and [uv](https://docs.astral.sh/uv/).
+Requires x86-64 Linux with AVX2, GCC 13.3, CMake, `perf`, GDB, and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 make venv       # Python tools, installed into .venv
+make node       # the pinned Node, installed into .tools
 make check      # repository checks only
 make m0-doctor  # full M0 gate, including the tools and hardware counters
 ```

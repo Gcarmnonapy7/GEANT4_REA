@@ -4,6 +4,7 @@ lakehouse/
 third_party/
 geant4-ref/
 .venv/
+.tools/
 .bla-hardened/
 # The bare lakehouse/ pattern would also hide the SQL models.
 !pipeline/lakehouse/

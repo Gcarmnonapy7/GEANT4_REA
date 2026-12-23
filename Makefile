@@ -1,8 +1,9 @@
-.PHONY: help venv graph check m0-doctor m1-sweep m2-prove m3-audit m4-marts
+.PHONY: help venv node graph check m0-doctor m1-sweep m2-prove m3-audit m4-marts
 .DEFAULT_GOAL := help
 
 help:
 	@echo "venv       install project-local Python tools into .venv"
+	@echo "node       install the pinned Node into .tools/node"
 	@echo "graph      rebuild the code-only knowledge graph"
 	@echo "check      repository checks only (not a milestone gate)"
 	@echo "m0-doctor  M0 exit gate"
@@ -11,6 +12,9 @@ help:
 venv:
 	uv venv --allow-existing --python 3.12 .venv
 	uv pip install --python .venv/bin/python -r requirements.txt
+
+node:
+	./scripts/install_node.sh
 
 graph:
 	.venv/bin/graphify extract . --code-only

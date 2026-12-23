@@ -66,9 +66,10 @@ graphify path <node_a> <node_b>
 
 # Project-local Python tools (the PyPI package is `graphifyy`, two y's; the command is `graphify`)
 make venv && source .venv/bin/activate
+make node && export PATH="$PWD/.tools/node/bin:$PATH"   # pinned Node, needed by BLA and REA
 make graph               # rebuild the code-only graph
 
-# Tool Health & Verification Gates (BLA and REA need Node 24.22.1 or later in the 24 line)
+# Tool Health & Verification Gates
 npx -y bla-agents@3.10.20 doctor --verify-handshake
 ./scripts/verify_m0.sh   # Replace m0 with current milestone (m0..m4)
 
