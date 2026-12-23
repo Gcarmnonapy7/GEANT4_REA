@@ -1,0 +1,5 @@
+# Baseline for b4_timing.mac: startup plus the first 200 events.
+/run/initialize
+/run/printProgress 0
+/random/setSeeds 20261223 4242
+/run/beamOn 200

@@ -1,0 +1,6 @@
+# Locked workload for timed b4_full sweeps. Do not change the seed or event count within a sweep.
+# Paired with b4_timing_base.mac: both start from the same seed, so their difference is events 201 to 2200.
+/run/initialize
+/run/printProgress 0
+/random/setSeeds 20261223 4242
+/run/beamOn 2200

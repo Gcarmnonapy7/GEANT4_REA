@@ -6,7 +6,7 @@ A research benchmark that compares three properties of one particle-transport ho
 2. **Correctness:** Rattle and AnTT proofs that reach the emitted x86-64 executable.
 3. **Resistance to reverse engineering:** the same executable before and after hardening with BLA, audited with REA.
 
-**Status:** in setup (milestone M0). There are no benchmark results yet.
+**Status:** milestone M1, Geant4 baselines, in progress. There are no published benchmark results yet.
 
 ## Getting started
 

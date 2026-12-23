@@ -21,10 +21,11 @@ Tools are gated by the first milestone that needs them (`needed_by` in `versions
 
 **Work:**
 - CMake presets for `g4_o2_native`, `g4_o3_lto` and `g4_vecgeom`. The flags must apply to the Geant4 libraries as well as the example, because `G4Box` lives in the libraries.
-- Locked macro with fixed event count and seed (`/random/setSeeds`), run serially.
+- Locked macros with fixed event counts and seeds (`/random/setSeeds`), run serially. Timed runs subtract a short run, to remove startup.
+- A separate untimed run of 200,000 events per variant for the energy comparison.
 - Oracle: a fixed ray set and the resulting `G4Box::DistanceToIn` values, written as hexadecimal floats so no precision is lost.
 - `raybox_micro` harness for the Geant4 variants, and `sweep.py` for both workloads.
-- Confirm or revise `pipeline/lakehouse/thresholds.json` before the first recorded sweep, then set its status to `locked`.
+- Confirm `pipeline/lakehouse/thresholds.json` before the first recorded sweep, then set its status to `locked`.
 
 **Exit gate:**
 - All three variants build, and their hashes are logged.

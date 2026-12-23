@@ -1,0 +1,7 @@
+# Template for one chunk of the untimed energy-parity run. parity.py fills in {chunk}; the seeds are the
+# same for every variant. 4 chunks x 50,000 events: Egap varies by 39% per event, so its 90% interval is
+# then about +/-0.2%, well inside the 1% limit.
+/run/initialize
+/run/printProgress 0
+/random/setSeeds 20261223 {chunk}
+/run/beamOn 50000

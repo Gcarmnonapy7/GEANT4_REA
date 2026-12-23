@@ -1,6 +1,14 @@
 {
-  "status": "proposed",
-  "noise": { "max_cv": 0.05 },
+  "status": "locked",
+  "noise": {
+    "metrics": [
+      "duration_ns",
+      "cycles"
+    ],
+    "max_cv": 0.05,
+    "max_frequency_drop": 0.05,
+    "max_sibling_busy": 0.1
+  },
   "energy_parity": {
     "method": "TOST on the relative difference of means vs g4_o2_native, for Eabs and Egap",
     "alpha": 0.05,
@@ -8,9 +16,9 @@
   },
   "distance_parity": {
     "method": "hit/miss must match exactly; for hits, |a-b| <= max(abs_mm, rel*|b|)",
-    "abs_mm": 1e-9,
+    "abs_mm": 1e-09,
     "rel": 1e-12,
-    "surface_tolerance_mm": 1e-9,
+    "surface_tolerance_mm": 1e-09,
     "surface_rays": "rays starting within surface_tolerance_mm of a face are counted and reported separately, never dropped"
   }
 }
